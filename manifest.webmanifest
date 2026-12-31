@@ -1,0 +1,17 @@
+{
+  "name": "Project Rebuild 2027",
+  "short_name": "REBUILD 27",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "description": "Personal operating system for Project Rebuild 2027",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
