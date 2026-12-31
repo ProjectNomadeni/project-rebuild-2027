@@ -72,6 +72,7 @@ body::after{content:"";position:fixed;right:0;top:170px;height:42%;width:7px;bac
 .btn:not(.secondary):not(.danger){background:#ff6159;color:#1d1016;box-shadow:none;border-radius:0;clip-path:polygon(0 0,100% 0,100% 60%,calc(100% - 12px) 100%,0 100%)}.btn.secondary{background:#1b2a33;color:#ff6159;border-radius:0}
 .field{border-radius:0}.mission-icon{border-radius:0;animation:none}.nav{background:#0c161d}.nav button{border-radius:0}.nav button.active{background:#ff6159;color:#1d1016;text-shadow:none}
 #scan{background:linear-gradient(#3a181c,#0c161d)}#fx{color:#ff6159;text-shadow:none;border-block:2px solid #ff6159}
+.ic{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mission-icon .ic{color:#ff6159;vertical-align:middle}.nav .ic{width:20px;height:20px}
 </style></head>
 <body><div id="scan"><div id="boot"><div class="core"><div class="ring"></div><div class="ring"></div><div id="pct">0%</div></div><div class="bar"><i id="bootBar"></i></div><div id="bootLog"></div></div><div class="eyebrow">IDENTITY CHECK</div><button id="scanPad" aria-label="Hold to scan"><svg viewBox="0 0 180 220"><g class="dim"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g><g class="lit"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g></svg><i></i></button><div class="label" id="scanText" aria-live="polite">HOLD TO SCAN</div></div>
 <script>
@@ -99,8 +100,9 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
  <div class="card"><div class="label">☑ TODAY</div><div class="stat" id="todayCount">0/0</div><div class="bar"><i id="todayBar"></i></div></div>
  <div class="card"><div class="label">⚡ STREAK</div><div class="stat pink" id="streak">0</div><div class="small">days showing up</div></div>
  <div class="card wide"><div class="sectionhead" style="margin-top:0"><h2>🎯 TODAY'S MISSIONS</h2><span id="dayLabel"></span></div><div id="dailyTasks"></div></div>
+ <div class="card wide"><div class="sectionhead" style="margin-top:0"><h2>📊 THIS WEEK</h2><span>Mon–Sun</span></div><div id="score"></div></div>
  <div class="card wide"><div class="sectionhead" style="margin-top:0"><h2>🧭 WEEKLY UPGRADE</h2><span>1 challenge</span></div><div class="weekchallenge"><div class="label" id="challengeType">THIS WEEK'S CHALLENGE</div><div id="weeklyChallenge" style="font-weight:800;margin:6px 0 10px">Complete one improvement challenge.</div><div class="row"><button class="btn secondary" id="challengeButton" onclick="completeChallenge()">MARK COMPLETE</button><span class="small" id="challengeStatus"></span></div></div></div>
- <div class="card wide"><div class="sectionhead" style="margin-top:0"><h2>⏰ PERSONAL ALARM</h2><span id="alarmStatus">Not set</span></div><div class="alarmbox"><div><label class="fieldlabel" style="margin-top:0">Alarm time</label><input id="alarmTime" type="time" class="field" value="07:00"><label class="fieldlabel">Alarm label</label><input id="alarmLabel" class="field" value="Wake up & start the day"><label class="small" style="display:flex;gap:7px;align-items:center;margin-top:9px"><input id="alarmRepeat" type="checkbox" checked> Repeat daily</label></div><button class="btn" onclick="setAlarm()">SET ALARM</button></div><div class="row" style="margin-top:10px"><button class="btn secondary" onclick="stopAlarm()">STOP / CLEAR</button><button class="btn secondary" onclick="testAlarm()">TEST SOUND</button></div><p class="small">For this version, the alarm rings only while REBUILD is open and active. Use your phone's Clock app for a guaranteed wake-up alarm.</p></div>
+ <div class="card wide" style="display:none"><div class="sectionhead" style="margin-top:0"><h2>⏰ PERSONAL ALARM</h2><span id="alarmStatus">Not set</span></div><div class="alarmbox"><div><label class="fieldlabel" style="margin-top:0">Alarm time</label><input id="alarmTime" type="time" class="field" value="07:00"><label class="fieldlabel">Alarm label</label><input id="alarmLabel" class="field" value="Wake up & start the day"><label class="small" style="display:flex;gap:7px;align-items:center;margin-top:9px"><input id="alarmRepeat" type="checkbox" checked> Repeat daily</label></div><button class="btn" onclick="setAlarm()">SET ALARM</button></div><div class="row" style="margin-top:10px"><button class="btn secondary" onclick="stopAlarm()">STOP / CLEAR</button><button class="btn secondary" onclick="testAlarm()">TEST SOUND</button></div><p class="small">For this version, the alarm rings only while REBUILD is open and active. Use your phone's Clock app for a guaranteed wake-up alarm.</p></div>
  <div class="card wide"><div class="sectionhead" style="margin-top:0"><h2>☪ PRAYER TIMES</h2><span id="locationLabel">Jakarta default</span></div><div class="prayers" id="prayerGrid"></div><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="refreshLocation()">📍 LOCATION</button><span class="small" id="prayerNote">Approximate local calculation</span></div></div>
 </div>
 </div>
@@ -130,7 +132,7 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
 const $=id=>document.getElementById(id), todayKey=()=>new Date().toLocaleDateString('en-CA');
 const defaults={
  goals:[
- {name:"Career & financial independence",desc:"Secure paid work; grow towards Rp8–12M/month.",items:["15 quality applications weekly","Prepare for 2 interviews weekly","Build professional profile","Track income and savings"]},
+ {name:"Career & financial independence",desc:"Secure paid work; grow towards Rp8–12M/month.",items:["10 quality applications weekly","Prepare for 2 interviews weekly","Build professional profile","Track income and savings"]},
  {name:"Fitness & physical development",desc:"Build an athletic, strong and enduring body.",items:["3 strength sessions weekly","2 running/cardio sessions weekly","Record fitness progress","Recover and sleep consistently"]},
  {name:"Personal & intellectual development",desc:"English B2→C1; Python and automation.",items:["3 hours of English weekly","3 hours of Python weekly","Finish practical projects","Practice speaking"]},
  {name:"Personal life & independence",desc:"Confidence, individuality and meaningful connections.",items:["One social confidence challenge","Try something outside routine","Record weekly achievements","Protect time for recovery"]}
@@ -143,6 +145,7 @@ let state=JSON.parse(localStorage.getItem("rebuild27")||"null")||{goals:defaults
 state.settings ||= {morning:"07:00",evening:"21:00",lead:5};
 state.alarm ||= {time:"07:00",label:"Wake up & start the day",enabled:false,repeat:true};
 if(state.alarm.repeat===undefined)state.alarm.repeat=true;
+state.alarm.enabled=false;state.goals.forEach(g=>g.items=g.items.map(x=>x==="15 quality applications weekly"?"10 quality applications weekly":x));
 state.weekly ||= {};
 function save(){localStorage.setItem("rebuild27",JSON.stringify(state));render()}
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
@@ -152,22 +155,27 @@ function tasksToday(){
  const plan={
   0:[["Plan the week & review goals","Personal","🧭","20 min"],["Easy walk or mobility","Fitness","🚶","20 min"],["English listening practice","Learning","🎧","20 min"]],
   1:[["Apply to 3 suitable jobs","Career","💼","60 min"],["Strength workout A","Fitness","🏋️","35 min"],["English speaking practice","Learning","🗣️","20 min"]],
-  2:[["Follow up on 2 applications","Career","📨","25 min"],["Python lesson + 1 exercise","Learning","💻","40 min"],["Easy run or brisk walk","Fitness","🏃","25 min"]],
+  2:[["Apply to 2 jobs + follow up","Career","📨","45 min"],["Python lesson + 1 exercise","Learning","💻","40 min"],["Easy run or brisk walk","Fitness","🏃","25 min"]],
   3:[["Improve one CV or LinkedIn section","Career","🧾","30 min"],["Strength workout B","Fitness","🏋️","35 min"],["English reading + 5 new phrases","Learning","📖","20 min"]],
-  4:[["Find and save 3 relevant vacancies","Career","🔎","30 min"],["Python practice project","Learning","⌨️","40 min"],["Easy run or cardio","Fitness","🏃","25 min"]],
-  5:[["Submit 2 quality applications","Career","💼","45 min"],["Strength workout C","Fitness","🏋️","35 min"],["Practice interview answers aloud","Learning","🎙️","20 min"]],
+  4:[["Apply to 2 suitable jobs","Career","🔎","45 min"],["Python practice project","Learning","⌨️","40 min"],["Easy run or cardio","Fitness","🏃","25 min"]],
+  5:[["Submit 3 quality applications","Career","💼","60 min"],["Strength workout C","Fitness","🏋️","35 min"],["Practice interview answers aloud","Learning","🎙️","20 min"]],
   6:[["Review applications & weekly results","Career","📊","25 min"],["Long walk / relaxed cardio","Fitness","🌿","30 min"],["Do one social confidence action","Personal","🤝","15 min"]]
  };
  const base=plan[d].map(x=>({name:x[0],category:x[1],icon:x[2],duration:x[3]}));
- const extra=state.customTasks.filter(t=>t.date===key()).map(t=>({name:t.name,category:t.category||"Personal",icon:"✦",duration:"Flexible"}));
+ const extra=state.customTasks.filter(t=>t.date<=key()&&!Object.keys(state.checks).some(d=>d>=t.date&&d<key()&&state.checks[d][t.name])).map(t=>({id:state.customTasks.indexOf(t),name:t.name,category:t.category||"Personal",icon:"✦",duration:"Flexible"}));
  return [...base,...extra];
 }
-function render(){
+function deleteTask(i){state.customTasks.splice(i,1);save();toast("Task deleted")}
+function renderScore(){const now=new Date(),days=[];for(let i=0;i<=(now.getDay()+6)%7;i++){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d.toLocaleDateString("en-CA"))}
+const apps={"Apply to 3 suitable jobs":3,"Apply to 2 jobs + follow up":2,"Apply to 2 suitable jobs":2,"Submit 3 quality applications":3},runs=["Easy run or brisk walk","Easy run or cardio","Long walk / relaxed cardio"];
+let a=0,g=0,r=0;days.forEach(d=>Object.entries(state.checks[d]||{}).forEach(([n,v])=>{if(!v)return;a+=apps[n]||0;if(n.startsWith("Strength workout"))g++;if(runs.includes(n))r++}));
+$("score").innerHTML=[["Applications",a,10],["Strength",g,3],["Run / cardio",r,2]].map(([l,v,t])=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span>${l}</span><b>${v} / ${t}</b></div><div class="bar"><i style="width:${Math.min(100,v/t*100)}%"></i></div></div>`).join("")}
+function render(){renderScore();
  const d=new Date();$("today").textContent=d.toLocaleDateString("en-ID",{weekday:"long",day:"numeric",month:"short",year:"numeric"});$("dayLabel").textContent=d.toLocaleDateString("en-US",{weekday:"long"});
  const ts=tasksToday(),checks=state.checks[key()]||{};let done=ts.filter(t=>checks[t.name]).length,pct=ts.length?Math.round(done/ts.length*100):0;
  $("todayCount").textContent=done+"/"+ts.length;$("todayBar").style.width=pct+"%";$("streak").textContent=calcStreak();
  $("dailyTasks").innerHTML=ts.map(t=>`<div class="task ${checks[t.name]?'done':''}"><input class="mission-check" type="checkbox" ${checks[t.name]?'checked':''} onchange="toggleTask(${esc(JSON.stringify(t.name))},this.checked)"><span class="mission-icon">${t.icon}</span><div style="flex:1;min-width:0"><div class="mission-title">${esc(t.name)}</div><div class="meta">${esc(t.category)}</div></div><span class="mission-time">${esc(t.duration)}</span></div>`).join("");
- $("allTasks").innerHTML=ts.map(t=>`<div class="task ${(checks[t.name]?'done':'')}"><input type="checkbox" ${checks[t.name]?'checked':''} onchange="toggleTask(${esc(JSON.stringify(t.name))},this.checked)"><div style="flex:1"><div class="taskname">${esc(t.name)}</div><div class="meta">${esc(t.category)} · ${esc(t.duration)}</div></div></div>`).join("");
+ $("allTasks").innerHTML=ts.map(t=>`<div class="task ${(checks[t.name]?'done':'')}"><input type="checkbox" ${checks[t.name]?'checked':''} onchange="toggleTask(${esc(JSON.stringify(t.name))},this.checked)"><div style="flex:1"><div class="taskname">${esc(t.name)}</div><div class="meta">${esc(t.category)} · ${esc(t.duration)}</div></div>${t.id===undefined?"":`<button class="btn secondary" aria-label="Delete task" onclick="deleteTask(${t.id})">✕</button>`}</div>`).join("");
  const challenge=weeklyChallenge();$("weeklyChallenge").textContent=challenge.text;$("challengeType").textContent=challenge.label;$("challengeButton").textContent=challenge.done?"COMPLETED ✓":"MARK COMPLETE";$("challengeStatus").textContent=challenge.done?"Nice work":"One small stretch goal";$("challengeButton").disabled=challenge.done;$("challengeButton").style.opacity=challenge.done?".55":"1";
  $("alarmTime").value=state.alarm.time;$("alarmLabel").value=state.alarm.label;$("alarmRepeat").checked=state.alarm.repeat;$("alarmStatus").textContent=state.alarm.enabled?"Armed · "+state.alarm.time:"Not set";
  $("goalList").innerHTML=state.goals.map(g=>`<div class="card goal"><div class="goalhead"><b>${esc(g.name)}</b><span>2027 PILLAR</span></div><p class="small">${esc(g.desc)}</p>${g.items.map(x=>`<div class="task"><span class="accent">◇</span><span>${esc(x)}</span></div>`).join("")}</div>`).join("");
@@ -238,5 +246,14 @@ $$("hudBar").style.width=Math.max(2,n/len*100)+"%";$$("hudNum").textContent="DAY
 </script>
 <script>
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("pageTitle").textContent={dashboard:"Today’s mission",goals:"Goals",tasks:"Tasks",progress:"Progress",settings:"Settings"}[b.dataset.view]}));
+</script>
+<script>
+/* line icons */
+(()=>{const P={home:"M3 11 12 4l9 7M6 10v10h12V10",target:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 1v4M12 19v4",check:"M4 4h16v16H4zM8 12l3 3 5-6",chart:"M4 20V4M4 20h16M7 15l4-5 3 3 5-7",gear:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3",bolt:"M13 2 5 14h6l-1 8 9-13h-6z",clock:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2M3 5l3-3M21 5l-3-3",moon:"M15 3a9 9 0 1 0 6 13A8 8 0 0 1 15 3",compass:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M16 8l-2 6-6 2 2-6z",pin:"M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4",bag:"M3 8h18v12H3zM8 8V4h8v4M3 13h18",dumbbell:"M3 9v6M6 6v12M6 12h12M18 6v12M21 9v6",run:"M14 3a2 2 0 1 0 .1 0M7 11l4-3 4 2 2 3h3M12 12l-1 4 4 3v3M11 16l-3 4H4",code:"M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",talk:"M4 4h16v12H10l-5 4v-4H4zM8 10h8",book:"M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1v14",send:"M3 11 21 3l-7 18-3-7z",doc:"M6 3h9l4 4v14H6zM9 11h7M9 15h7",search:"M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l6 6",audio:"M4 15v-3a8 8 0 0 1 16 0v3M4 14h4v6H4zM16 14h4v6h-4z",people:"M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M17 7a2 2 0 1 0 0 5 2 2 0 0 0 0-5M2 20c0-7 12-7 12 0M15 15c4-1 7 1 7 5",spark:"M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"};
+const M={"⌂":"home","◎":"target","🎯":"target","✓":"check","☑":"check","↗":"chart","📊":"chart","⚙":"gear","⚡":"bolt","⏰":"clock","☪":"moon","🧭":"compass","📍":"pin","💼":"bag","🏋":"dumbbell","🏃":"run","🚶":"run","🌿":"run","💻":"code","⌨":"code","🗣":"talk","🎙":"talk","📖":"book","📨":"send","🧾":"doc","🔎":"search","🎧":"audio","🤝":"people","✦":"spark"};
+const re=new RegExp("("+Object.keys(M).join("|")+")\uFE0F?","u");
+function swap(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode()){const n=w.currentNode;if(re.test(n.data)&&!n.parentElement.closest("script,style,textarea,option"))list.push(n)}
+for(let n of list){let m;while(n&&(m=re.exec(n.data))){const hit=n.splitText(m.index),rest=hit.splitText(m[0].length),t=document.createElement("template");t.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[M[m[1]]]+'"/></svg>';hit.replaceWith(t.content);n=rest}}}
+const mo=new MutationObserver(run);function run(){mo.disconnect();swap(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}run()})();
 </script>
 </body></html>
