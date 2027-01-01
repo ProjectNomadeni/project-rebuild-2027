@@ -73,6 +73,9 @@ body::after{content:"";position:fixed;right:0;top:170px;height:42%;width:7px;bac
 .field{border-radius:0}.mission-icon{border-radius:0;animation:none}.nav{background:#0c161d}.nav button{border-radius:0}.nav button.active{background:#ff6159;color:#1d1016;text-shadow:none}
 #scan{background:linear-gradient(#3a181c,#0c161d)}#fx{color:#ff6159;text-shadow:none;border-block:2px solid #ff6159}
 .ic{width:1.25em;height:1.25em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mission-icon .ic{color:#ff6159;vertical-align:middle}.nav .ic{width:20px;height:20px}
+.steps{margin:6px 0 4px;padding-left:16px;font-size:12px;line-height:1.6;color:#ffd9d5}.task .field{margin-top:6px}
+#remote a{color:#ffd9d5}#remote .task{text-decoration:none}.nav button{min-width:0;font-size:10px;padding-left:2px;padding-right:2px}
+.hud{margin-left:auto}
 </style></head>
 <body><div id="scan"><div id="boot"><div class="core"><div class="ring"></div><div class="ring"></div><div id="pct">0%</div></div><div class="bar"><i id="bootBar"></i></div><div id="bootLog"></div></div><div class="eyebrow">IDENTITY CHECK</div><button id="scanPad" aria-label="Hold to scan"><svg viewBox="0 0 180 220"><g class="dim"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g><g class="lit"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g></svg><i></i></button><div class="label" id="scanText" aria-live="polite">HOLD TO SCAN</div></div>
 <script>
@@ -88,7 +91,7 @@ pad.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")start()};})();
 <div id="fx" role="status"></div>
 <script>
 document.addEventListener("change",e=>{const b=e.target;if(b.type!=="checkbox"||!b.checked||!b.closest(".task"))return;
-const r=b.getBoundingClientRect(),list=b.closest(".task").parentElement,all=[...list.querySelectorAll("input[type=checkbox]")].every(i=>i.checked);
+const r=b.getBoundingClientRect(),list=b.closest(".task").parentElement,all=[...list.querySelectorAll(".task:not(.optional) input[type=checkbox]")].every(i=>i.checked);
 for(let i=0;i<18;i++){const p=document.createElement("i"),a=i/18*6.283,d=40+Math.random()*50;p.className="fx";p.style.cssText=`left:${r.x+r.width/2}px;top:${r.y+r.height/2}px;background:${["#ff6159","#ff6159","#ff6159"][i%3]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`;document.body.append(p);setTimeout(()=>p.remove(),750)}
 const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1 UPGRADE";f.classList.remove("go");void f.offsetWidth;f.classList.add("go");if(navigator.vibrate)navigator.vibrate(all?[40,60,120]:30)},true);
 </script>
@@ -109,6 +112,8 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
 <div id="goals" class="view"><div class="sectionhead"><h2>FOUR PILLARS</h2><span>2027 outcomes</span></div><div id="goalList"></div></div>
 <div id="tasks" class="view"><div class="sectionhead"><h2>EXECUTION LOG</h2><span>Daily commitments</span></div><div class="card"><div class="row"><input class="field" id="newTask" placeholder="Add a task for today"><button class="btn" onclick="addTask()">ADD</button></div><div id="allTasks" style="margin-top:10px"></div></div></div>
 <div id="progress" class="view"><div class="sectionhead"><h2>PROGRESS & JOURNAL</h2><span>Evidence, not perfection</span></div><div class="grid">
+ <div class="card wide"><div class="label">Push-up record</div><label class="fieldlabel">Max consecutive proper push-ups</label><input id="puCount" class="field" type="number" min="0" step="1" inputmode="numeric"><label class="fieldlabel">Date</label><input id="puDate" class="field" type="date"><button class="btn" style="margin-top:10px" onclick="addPushups()">SAVE PUSH-UPS</button><div id="puList"></div></div>
+ <div class="card wide"><div class="label">Running record · target 5 km in 30:00 (6:00/km)</div><label class="fieldlabel">Distance (km)</label><input id="runKm" class="field" type="number" min="0" step="0.01" inputmode="decimal"><label class="fieldlabel">Time</label><div class="row"><input id="runMin" class="field" type="number" min="0" inputmode="numeric" placeholder="min"><input id="runSec" class="field" type="number" min="0" max="59" inputmode="numeric" placeholder="sec"></div><label class="fieldlabel">Date</label><input id="runDate" class="field" type="date"><button class="btn" style="margin-top:10px" onclick="addRun()">SAVE RUN</button><div id="runList"></div></div>
  <div class="card wide2"><div class="label">Income tracker · IDR</div><label class="fieldlabel">Income earned this month</label><input id="incomeInput" class="field" type="number" inputmode="numeric" placeholder="e.g. 5000000"><button class="btn" style="margin-top:10px" onclick="saveIncome()">SAVE INCOME</button></div>
  <div class="card wide2"><div class="label">Monthly reflection</div><textarea id="journal" class="field" rows="5" placeholder="What did I do this month that I'm proud of? What needs to change?"></textarea><button class="btn" style="margin-top:10px" onclick="saveJournal()">SAVE REFLECTION</button></div>
  <div class="card wide"><div class="label">Achievement log</div><div class="row" style="margin-top:9px"><input class="field" id="achievement" placeholder="Record a win, however small"><button class="btn" onclick="addAchievement()">LOG</button></div><div id="achievements"></div></div>
@@ -126,14 +131,22 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
  <div class="label">Backup & reset</div><div class="row" style="margin-top:10px"><button class="btn secondary" onclick="exportData()">EXPORT BACKUP</button><label class="btn secondary">IMPORT BACKUP<input type="file" accept="application/json" hidden onchange="importData(event)"></label><button class="btn danger" onclick="resetData()">RESET DATA</button></div>
  <p class="small">Your entries are stored locally in this browser on this phone. Export a backup regularly; clearing browser data may erase your records.</p>
  </div></div>
+<div id="remote" class="view">
+<div class="card wide"><div class="label">Trend briefing · checked 2 Jan 2027</div><ul class="steps">
+<li>“Remote” often isn’t open everywhere: many ads are locked to a location. Check this first.</li>
+<li>In one late-2026 study, 11.8% of remote ads open to Indonesians mentioned generative AI, against 0.2% of local ads.</li>
+<li>English fluency came up in about 19% of those remote ads.</li></ul>
+<p class="small">Source: <a href="https://lokerdollar.com/en/research/great-sorting-2027" target="_blank" rel="noopener">LokerDollar, The Great Sorting 2027</a></p></div>
+<div class="card wide"><div class="label">Open remote roles</div><p class="small" id="jobNote"></p><div id="jobList"></div><p class="small">Jobs from <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>. Never pay a fee to get a job.</p></div>
+</div>
 </main>
-<nav class="nav"><button class="active" data-view="dashboard">⌂<br>HOME</button><button data-view="goals">◎<br>GOALS</button><button data-view="tasks">✓<br>TASKS</button><button data-view="progress">↗<br>PROGRESS</button><button data-view="settings">⚙<br>SETTINGS</button></nav>
+<nav class="nav"><button class="active" data-view="dashboard">⌂<br>HOME</button><button data-view="goals">◎<br>GOALS</button><button data-view="tasks">✓<br>TASKS</button><button data-view="progress">↗<br>PROGRESS</button><button data-view="remote">✦<br>REMOTE</button><button data-view="settings">⚙<br>SETTINGS</button></nav>
 <script>
 const $=id=>document.getElementById(id), todayKey=()=>new Date().toLocaleDateString('en-CA');
 const defaults={
  goals:[
  {name:"Career & financial independence",desc:"Secure paid work; grow towards Rp8–12M/month.",items:["10 quality applications weekly","Prepare for 2 interviews weekly","Build professional profile","Track income and savings"]},
- {name:"Fitness & physical development",desc:"Build an athletic, strong and enduring body.",items:["3 strength sessions weekly","2 running/cardio sessions weekly","Record fitness progress","Recover and sleep consistently"]},
+ {name:"Fitness & physical development",desc:"Build an athletic, strong and enduring body. Target: 5 km in 30 minutes.",items:["2 strength sessions weekly","2 running sessions weekly","Record fitness progress","Recover and sleep consistently"]},
  {name:"Personal & intellectual development",desc:"English B2→C1; Python and automation.",items:["3 hours of English weekly","3 hours of Python weekly","Finish practical projects","Practice speaking"]},
  {name:"Personal life & independence",desc:"Confidence, individuality and meaningful connections.",items:["One social confidence challenge","Try something outside routine","Record weekly achievements","Protect time for recovery"]}
  ],
@@ -147,34 +160,55 @@ state.alarm ||= {time:"07:00",label:"Wake up & start the day",enabled:false,repe
 if(state.alarm.repeat===undefined)state.alarm.repeat=true;
 state.alarm.enabled=false;state.goals.forEach(g=>g.items=g.items.map(x=>x==="15 quality applications weekly"?"10 quality applications weekly":x));
 state.weekly ||= {};
+state.fitness ||= {pushups:[],runs:[],reps:{}};
+state.goals.forEach(g=>{g.items=g.items.map(x=>x==="3 strength sessions weekly"?"2 strength sessions weekly":x==="2 running/cardio sessions weekly"?"2 running sessions weekly":x);if(g.desc==="Build an athletic, strong and enduring body.")g.desc+=" Target: 5 km in 30 minutes."});
 function save(){localStorage.setItem("rebuild27",JSON.stringify(state));render()}
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
 function key(){return todayKey()}
 function tasksToday(){
  const d=new Date().getDay();
  const plan={
-  0:[["Plan the week & review goals","Personal","🧭","20 min"],["Easy walk or mobility","Fitness","🚶","20 min"],["English listening practice","Learning","🎧","20 min"]],
-  1:[["Apply to 3 suitable jobs","Career","💼","60 min"],["Strength workout A","Fitness","🏋️","35 min"],["English speaking practice","Learning","🗣️","20 min"]],
-  2:[["Apply to 2 jobs + follow up","Career","📨","45 min"],["Python lesson + 1 exercise","Learning","💻","40 min"],["Easy run or brisk walk","Fitness","🏃","25 min"]],
-  3:[["Improve one CV or LinkedIn section","Career","🧾","30 min"],["Strength workout B","Fitness","🏋️","35 min"],["English reading + 5 new phrases","Learning","📖","20 min"]],
-  4:[["Apply to 2 suitable jobs","Career","🔎","45 min"],["Python practice project","Learning","⌨️","40 min"],["Easy run or cardio","Fitness","🏃","25 min"]],
-  5:[["Submit 3 quality applications","Career","💼","60 min"],["Strength workout C","Fitness","🏋️","35 min"],["Practice interview answers aloud","Learning","🎙️","20 min"]],
-  6:[["Review applications & weekly results","Career","📊","25 min"],["Long walk / relaxed cardio","Fitness","🌿","30 min"],["Do one social confidence action","Personal","🤝","15 min"]]
+  0:[["Plan the week & review goals","Personal","🧭","20 min"],["English listening practice","Learning","🎧","20 min"]],
+  1:[["Apply to 3 suitable jobs","Career","💼","60 min"],["English speaking practice","Learning","🗣️","20 min"]],
+  2:[["Apply to 2 jobs + follow up","Career","📨","45 min"],["Python lesson + 1 exercise","Learning","💻","40 min"],],
+  3:[["Improve one CV or LinkedIn section","Career","🧾","30 min"],["English reading + 5 new phrases","Learning","📖","20 min"]],
+  4:[["Apply to 2 suitable jobs","Career","🔎","45 min"],["Python practice project","Learning","⌨️","40 min"],],
+  5:[["Submit 3 quality applications","Career","💼","60 min"],["Practice interview answers aloud","Learning","🎙️","20 min"]],
+  6:[["Review applications & weekly results","Career","📊","25 min"],["Do one social confidence action","Personal","🤝","15 min"]]
  };
+ const fit={
+  1:["Strength A","🏋️","20 min",["Warm-up 3 minutes","Incline push-ups: 3 sets of 5–8 reps","Optional: 1–2 standard push-ups per set, only with proper form","Rest 90–120 seconds between sets"]],
+  2:["Run A","🏃","25–30 min",["Walk 5 minutes","Jog gently 1 min, walk 2 min: repeat 6 times","Cool down 3–5 minutes"]],
+  3:["Recovery","🚶","Optional",["Gentle walking","Mobility","No strength workout today"],true],
+  4:["Strength B","🏋️","20 min",["Incline push-ups: 3 sets of 5–8 reps","Focus on controlled technique","Record the reps you completed"]],
+  5:["Rest","🚶","Optional",["Rest","Leisurely walk if you like"],true],
+  6:["Run B","🏃","25–30 min",["Walk 5 minutes","Jog gently 1 min, walk 2 min: repeat 6 times","Cool down 3–5 minutes","Keep an easy, conversational pace"]],
+  0:["Weekly reset","🧭","Optional",["Rest","Review your training","Prepare for next week"],true]
+ }[d];
  const base=plan[d].map(x=>({name:x[0],category:x[1],icon:x[2],duration:x[3]}));
+ base.splice(1,0,{name:fit[0],category:"Fitness",icon:fit[1],duration:fit[2],steps:fit[3],optional:!!fit[4]});
  const extra=state.customTasks.filter(t=>t.date<=key()&&!Object.keys(state.checks).some(d=>d>=t.date&&d<key()&&state.checks[d][t.name])).map(t=>({id:state.customTasks.indexOf(t),name:t.name,category:t.category||"Personal",icon:"✦",duration:"Flexible"}));
- return [...base,...extra];
+ return [...base,...extra.filter(t=>!base.some(b=>b.name===t.name))];
 }
 function deleteTask(i){state.customTasks.splice(i,1);save();toast("Task deleted")}
 function renderScore(){const now=new Date(),days=[];for(let i=0;i<=(now.getDay()+6)%7;i++){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d.toLocaleDateString("en-CA"))}
-const apps={"Apply to 3 suitable jobs":3,"Apply to 2 jobs + follow up":2,"Apply to 2 suitable jobs":2,"Submit 3 quality applications":3},runs=["Easy run or brisk walk","Easy run or cardio","Long walk / relaxed cardio"];
-let a=0,g=0,r=0;days.forEach(d=>Object.entries(state.checks[d]||{}).forEach(([n,v])=>{if(!v)return;a+=apps[n]||0;if(n.startsWith("Strength workout"))g++;if(runs.includes(n))r++}));
-$("score").innerHTML=[["Applications",a,10],["Strength",g,3],["Run / cardio",r,2]].map(([l,v,t])=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span>${l}</span><b>${v} / ${t}</b></div><div class="bar"><i style="width:${Math.min(100,v/t*100)}%"></i></div></div>`).join("")}
-function render(){renderScore();
+const apps={"Apply to 3 suitable jobs":3,"Apply to 2 jobs + follow up":2,"Apply to 2 suitable jobs":2,"Submit 3 quality applications":3};
+let a=0,g=0,r=0;days.forEach(d=>Object.entries(state.checks[d]||{}).forEach(([n,v])=>{if(!v)return;a+=apps[n]||0;if(n==="Strength A"||n==="Strength B")g++;if(n==="Run A"||n==="Run B")r++}));
+$("score").innerHTML=[["Applications",a,10],["Strength",g,2],["Running",r,2]].map(([l,v,t])=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span>${l}</span><b>${v} / ${t}</b></div><div class="bar"><i style="width:${Math.min(100,v/t*100)}%"></i></div></div>`).join("")}
+function saveReps(v){state.fitness.reps[key()]=v.trim();save();toast("Reps saved")}
+function addPushups(){const v=$("puCount").value,n=Number(v),date=$("puDate").value||key();if(v===""||!Number.isInteger(n)||n<0)return toast("Enter a whole number");state.fitness.pushups.push({date,n});$("puCount").value="";save();toast("Push-up record saved")}
+function addRun(){const km=Number($("runKm").value),m=Number($("runMin").value),x=Number($("runSec").value),date=$("runDate").value||key(),sec=m*60+x;if(!(km>0&&sec>0&&x<60&&m>=0&&x>=0))return toast("Check distance and time");state.fitness.runs.push({date,km,sec});$("runKm").value=$("runMin").value=$("runSec").value="";save();toast("Run saved")}
+function removeRecord(k,i){state.fitness[k].splice(i,1);save();toast("Record deleted")}
+function renderFitness(){const clock=t=>Math.floor(t/60)+":"+String(Math.round(t%60)).padStart(2,"0");
+const list=(k,fmt,empty)=>state.fitness[k].map((r,i)=>[r,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(([r,i])=>`<div class="task"><div style="flex:1"><b>${esc(fmt(r))}</b><div class="meta">${esc(r.date)}</div></div><button class="btn secondary" aria-label="Delete record" onclick="removeRecord('${k}',${i})">✕</button></div>`).join("")||`<div class="empty">${empty}</div>`;
+$("puList").innerHTML=list("pushups",r=>r.n+" push-ups","No test recorded yet.");
+$("runList").innerHTML=list("runs",r=>r.km+" km · "+clock(r.sec)+" · "+clock(Math.round(r.sec/r.km))+"/km","No run recorded yet.");
+for(const id of ["puDate","runDate"])if(!$(id).value)$(id).value=key()}
+function render(){renderFitness();renderScore();
  const d=new Date();$("today").textContent=d.toLocaleDateString("en-ID",{weekday:"long",day:"numeric",month:"short",year:"numeric"});$("dayLabel").textContent=d.toLocaleDateString("en-US",{weekday:"long"});
- const ts=tasksToday(),checks=state.checks[key()]||{};let done=ts.filter(t=>checks[t.name]).length,pct=ts.length?Math.round(done/ts.length*100):0;
- $("todayCount").textContent=done+"/"+ts.length;$("todayBar").style.width=pct+"%";$("streak").textContent=calcStreak();
- $("dailyTasks").innerHTML=ts.map(t=>`<div class="task ${checks[t.name]?'done':''}"><input class="mission-check" type="checkbox" ${checks[t.name]?'checked':''} onchange="toggleTask(${esc(JSON.stringify(t.name))},this.checked)"><span class="mission-icon">${t.icon}</span><div style="flex:1;min-width:0"><div class="mission-title">${esc(t.name)}</div><div class="meta">${esc(t.category)}</div></div><span class="mission-time">${esc(t.duration)}</span></div>`).join("");
+ const ts=tasksToday(),checks=state.checks[key()]||{};const must=ts.filter(t=>!t.optional);let done=must.filter(t=>checks[t.name]).length,pct=must.length?Math.round(done/must.length*100):0;
+ $("todayCount").textContent=done+"/"+must.length;$("todayBar").style.width=pct+"%";$("streak").textContent=calcStreak();
+ $("dailyTasks").innerHTML=ts.map(t=>`<div class="task ${checks[t.name]?'done':''} ${t.optional?'optional':''}"><input class="mission-check" type="checkbox" ${checks[t.name]?'checked':''} onchange="toggleTask(${esc(JSON.stringify(t.name))},this.checked)"><span class="mission-icon">${t.icon}</span><div style="flex:1;min-width:0"><div class="mission-title">${esc(t.name)}</div><div class="meta">${esc(t.category)}${t.optional?" · optional":""}</div>${t.steps?`<ul class="steps">${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${t.name==="Strength B"?`<input class="field" aria-label="Reps completed" placeholder="Reps done, e.g. 8, 7, 6" value="${esc(state.fitness.reps[key()]||"")}" onchange="saveReps(this.value)">`:""}</div><span class="mission-time">${esc(t.duration)}</span></div>`).join("");
  $("allTasks").innerHTML=ts.map(t=>`<div class="task ${(checks[t.name]?'done':'')}"><input type="checkbox" ${checks[t.name]?'checked':''} onchange="toggleTask(${esc(JSON.stringify(t.name))},this.checked)"><div style="flex:1"><div class="taskname">${esc(t.name)}</div><div class="meta">${esc(t.category)} · ${esc(t.duration)}</div></div>${t.id===undefined?"":`<button class="btn secondary" aria-label="Delete task" onclick="deleteTask(${t.id})">✕</button>`}</div>`).join("");
  const challenge=weeklyChallenge();$("weeklyChallenge").textContent=challenge.text;$("challengeType").textContent=challenge.label;$("challengeButton").textContent=challenge.done?"COMPLETED ✓":"MARK COMPLETE";$("challengeStatus").textContent=challenge.done?"Nice work":"One small stretch goal";$("challengeButton").disabled=challenge.done;$("challengeButton").style.opacity=challenge.done?".55":"1";
  $("alarmTime").value=state.alarm.time;$("alarmLabel").value=state.alarm.label;$("alarmRepeat").checked=state.alarm.repeat;$("alarmStatus").textContent=state.alarm.enabled?"Armed · "+state.alarm.time:"Not set";
@@ -192,7 +226,7 @@ const weeklyChallenges=[
  "Complete one small Python exercise and save the code.",
  "Reach out to one person and start a genuine conversation.",
  "Improve one section of your CV or LinkedIn profile.",
- "Complete a 30-minute easy run or brisk walk.",
+ "Clear and organise your workspace.",
  "Practice answering three interview questions aloud.",
  "Spend one hour building a tiny portfolio project.",
  "Try one activity alone that you normally avoid."
@@ -245,7 +279,7 @@ $$("hudDay").textContent=d.toLocaleDateString("en-GB",{weekday:"long"}).toUpperC
 $$("hudBar").style.width=Math.max(2,n/len*100)+"%";$$("hudNum").textContent="DAY "+String(n).padStart(3,"0")+" / "+len}hud();setInterval(hud,30000);document.addEventListener("visibilitychange",hud)})();
 </script>
 <script>
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("pageTitle").textContent={dashboard:"Today’s mission",goals:"Goals",tasks:"Tasks",progress:"Progress",settings:"Settings"}[b.dataset.view]}));
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("pageTitle").textContent={dashboard:"Today’s mission",goals:"Goals",tasks:"Tasks",progress:"Progress",remote:"Remote work",settings:"Settings"}[b.dataset.view]}));
 </script>
 <script>
 /* line icons */
@@ -255,5 +289,16 @@ const re=new RegExp("("+Object.keys(M).join("|")+")\uFE0F?","u");
 function swap(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode()){const n=w.currentNode;if(re.test(n.data)&&!n.parentElement.closest("script,style,textarea,option"))list.push(n)}
 for(let n of list){let m;while(n&&(m=re.exec(n.data))){const hit=n.splitText(m.index),rest=hit.splitText(m[0].length),t=document.createElement("template");t.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[M[m[1]]]+'"/></svg>';hit.replaceWith(t.content);n=rest}}}
 const mo=new MutationObserver(run);function run(){mo.disconnect();swap(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}run()})();
+</script>
+<script>
+(()=>{const list=document.getElementById("jobList"),note=document.getElementById("jobNote"),K="rebuild27jobs";let busy=false;
+function show(c){list.textContent="";c.jobs.forEach(j=>{const a=document.createElement("a");a.className="task";a.href=j.url;a.target="_blank";a.rel="noopener";const d=document.createElement("div"),t=document.createElement("b"),m=document.createElement("div");t.textContent=j.title;m.className="meta";m.textContent=j.co+" · "+j.geo;d.append(t,m);a.append(d);list.append(a)});
+note.textContent="Open to anywhere, Asia or APAC · updated "+new Date(c.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+async function load(){let c=null;try{c=JSON.parse(localStorage.getItem(K))}catch(e){}if(c)show(c);if(busy||(c&&Date.now()-c.at<216e5))return;busy=true;if(!c)note.textContent="Loading…";
+try{const r=await fetch("https://jobicy.com/api/v2/remote-jobs?count=100");if(!r.ok)throw 0;const txt=h=>new DOMParser().parseFromString(h||"","text/html").body.textContent;
+const jobs=(await r.json()).jobs.filter(j=>/anywhere|worldwide|asia|apac|indonesia/i.test(j.jobGeo)&&/^https:\/\/jobicy\.com\//.test(j.url)).slice(0,8).map(j=>({title:txt(j.jobTitle),co:txt(j.companyName),geo:txt(j.jobGeo),url:j.url}));
+const n={at:Date.now(),jobs};try{localStorage.setItem(K,JSON.stringify(n))}catch(e){}show(n);if(!jobs.length)note.textContent="No matching roles right now."}
+catch(e){note.textContent=c?note.textContent+" · could not refresh":"Could not load jobs. Check your connection, or visit jobicy.com."}busy=false}
+document.querySelector('.nav button[data-view="remote"]').addEventListener("click",load)})();
 </script>
 </body></html>
