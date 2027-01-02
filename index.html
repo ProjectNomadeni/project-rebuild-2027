@@ -64,7 +64,7 @@ body{background:linear-gradient(180deg,#3a181c 0,#1d1016 50%,#0c161d 100%) fixed
 .brand,.hero h1,.sectionhead h2,.stat,.hud b{text-shadow:none!important;color:#ff6159}.brand b{color:#ff6159}
 body::before{content:"";position:fixed;left:3px;top:120px;bottom:100px;width:7px;background:repeating-linear-gradient(#ff6159 0 1px,transparent 1px 12px);opacity:.6;pointer-events:none}
 body::after{content:"";position:fixed;right:0;top:170px;height:42%;width:7px;background:repeating-linear-gradient(135deg,#ff6159 0 3px,transparent 3px 7px);opacity:.7;pointer-events:none}
-.top::after{content:"";flex-basis:100%;height:14px;margin-top:8px;background:repeating-linear-gradient(90deg,#ff6159 0 3px,transparent 3px 5px,#ff6159 5px 6px,transparent 6px 11px,#ff6159 11px 17px,transparent 17px 19px)}.top{flex-wrap:wrap}
+.top{flex-wrap:wrap}
 .hero h1{border:1px solid #ff6159;padding:8px 0;font-size:22px;letter-spacing:4px;clip-path:polygon(0 0,100% 0,100% 65%,calc(100% - 14px) 100%,0 100%);background:rgba(255,97,89,.08)}
 .card,.wide.card,.weekchallenge{background:rgba(16,22,30,.72);border:1px solid #ff6159;box-shadow:none;border-radius:0}.card{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .card::after{content:"";position:absolute;right:0;top:0;border:11px solid transparent;border-top-color:#ff6159;border-right-color:#ff6159}.card{position:relative}
@@ -100,7 +100,23 @@ main.pageglitch{animation:pageglitch .42s steps(1) both}
 54%{transform:translateX(9px);filter:hue-rotate(150deg)}72%{transform:translateX(-3px);filter:drop-shadow(3px 0 #ff2a4d) drop-shadow(-3px 0 #3ff3ff)}100%{transform:none;filter:none}}
 main.pageglitch::after{content:"";position:fixed;inset:0;pointer-events:none;animation:slices .42s steps(1) both}
 @keyframes slices{0%{background:linear-gradient(transparent 18%,rgba(255,42,77,.5) 18% 21%,transparent 21% 63%,rgba(63,243,255,.4) 63% 64%,transparent 64%)}33%{background:linear-gradient(transparent 44%,rgba(63,243,255,.45) 44% 48%,transparent 48% 79%,rgba(255,42,77,.4) 79% 81%,transparent 81%)}66%{background:linear-gradient(transparent 9%,rgba(255,97,89,.45) 9% 10%,transparent 10% 55%,rgba(63,243,255,.3) 55% 58%,transparent 58%)}100%{background:none}}
-</style></head>
+#ticker{flex-basis:100%;min-width:0;margin-top:8px;overflow:hidden;white-space:nowrap;border-block:1px solid #ff6159;background:rgba(255,97,89,.08);font:12px/26px ui-monospace,monospace;letter-spacing:1px;color:#ffd9d5}
+#tick{display:inline-block;animation:run-text 20s linear infinite;will-change:transform}@keyframes run-text{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){#ticker{white-space:normal}#tick{animation:none}}
+/* hologram */
+body,button,input,select,textarea{font-family:Rajdhani,system-ui,sans-serif!important;font-weight:600}
+.brand,#pageTitle,.sectionhead h2,.stat,.hud b,#fTime,#fName,#fx,#next b{font-family:Orbitron,ui-monospace,monospace!important}.nav button{font-family:"Share Tech Mono",ui-monospace,monospace!important}#pageTitle{font-size:15px!important;letter-spacing:1px!important}.brand{font-size:13px;letter-spacing:1px}
+.label,#tick,.meta,.hud span,.hud small,#boot,#scanText,.eyebrow,.fieldlabel,.small{font-family:"Share Tech Mono",ui-monospace,monospace!important}
+body{font-size:16px}.meta,.small{font-size:12px}
+.brand,#pageTitle,#streak,#tick,.hud b{background:linear-gradient(100deg,#ff6159 20%,#ffd1f0 35%,#7ff6ff 50%,#ffd1f0 65%,#ff6159 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 5px rgba(127,246,255,.45));animation:holo 5s linear infinite}
+.brand *{color:transparent!important}@keyframes holo{from{background-position:150% 0}to{background-position:-100% 0}}
+#tick{animation:run-text 20s linear infinite,holo 5s linear infinite}
+.card{background:linear-gradient(115deg,transparent 35%,rgba(127,246,255,.13) 48%,rgba(255,130,220,.1) 55%,transparent 68%) 0 0/300% 100%,rgba(16,22,30,.6)!important;box-shadow:inset 0 0 22px rgba(255,97,89,.14);animation:sheen 7s linear infinite}
+@keyframes sheen{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
+#ticker{border-color:#7ff6ff;background:repeating-linear-gradient(rgba(127,246,255,.09) 0 1px,transparent 1px 3px),rgba(255,97,89,.07);box-shadow:0 0 10px rgba(127,246,255,.3),inset 0 0 12px rgba(255,97,89,.3)}
+@media(prefers-reduced-motion:reduce){.brand,#pageTitle,#streak,#tick,.hud b,.card{animation:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+</head>
 <body><div id="scan"><div id="boot"><div class="core"><div class="ring"></div><div class="ring"></div><div id="pct">0%</div></div><div class="bar"><i id="bootBar"></i></div><div id="bootLog"></div></div><div class="eyebrow">IDENTITY CHECK</div><button id="scanPad" aria-label="Hold to scan"><svg viewBox="0 0 180 220"><g class="dim"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g><g class="lit"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g></svg><i></i></button><div class="label" id="scanText" aria-live="polite">HOLD TO SCAN</div></div>
 <script>
 (()=>{const o=document.getElementById("scan"),pad=document.getElementById("scanPad"),txt=document.getElementById("scanText");let t,done=false;
@@ -120,7 +136,7 @@ for(let i=0;i<18;i++){const p=document.createElement("i"),a=i/18*6.283,d=40+Math
 const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1 UPGRADE";f.classList.remove("go");void f.offsetWidth;f.classList.add("go");if(navigator.vibrate)navigator.vibrate(all?[40,60,120]:30)},true);
 </script>
 <div class="toast" id="toast"></div><main class="shell">
-<header class="top"><div class="brand">PROJECT <b>REBUILD</b> <span style="color:#a4514d">// 2027</span></div><div class="hud"><b id="hudDay"></b><span id="hudDate"></span><i><u id="hudBar"></u></i><small id="hudNum"></small></div><div id="today" hidden></div></header>
+<header class="top"><div class="brand">PROJECT <b>REBUILD</b> <span style="color:#a4514d">// 2027</span></div><div class="hud"><b id="hudDay"></b><span id="hudDate"></span><i><u id="hudBar"></u></i><small id="hudNum"></small></div><div id="today" hidden></div><div id="ticker"><span id="tick"></span></div></header>
 <div class="hero"><h1 id="pageTitle">Today’s mission</h1></div>
 <div id="dashboard" class="view active">
 <div class="card wide" id="backupNag" style="display:none"><div class="label">Backup due</div><p class="small">No backup export in the last 7 days.</p><button class="btn" onclick="exportData()">EXPORT NOW</button></div>
@@ -143,7 +159,7 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
  <div class="card wide2"><div class="label">Monthly reflection</div><textarea id="journal" class="field" rows="5" placeholder="What did I do this month that I'm proud of? What needs to change?"></textarea><button class="btn" style="margin-top:10px" onclick="saveJournal()">SAVE REFLECTION</button></div>
  <div class="card wide"><div class="label">Achievement log</div><div class="row" style="margin-top:9px"><input class="field" id="achievement" placeholder="Record a win, however small"><button class="btn" onclick="addAchievement()">LOG</button></div><div id="achievements"></div></div>
  </div></div>
-<div id="settings" class="view"><div class="card wide"><div class="label">Sound</div><button class="btn secondary" id="sfxBtn">SOUND EFFECTS</button><label class="fieldlabel" for="sfxPack">Sound pack</label><select class="field" id="sfxPack"><option value="stealth">Stealth: soft clicks, low pulses</option><option value="terminal">Terminal: dry data ticks</option><option value="synth">Synthwave: warm, deep notes</option></select></div><div class="sectionhead"><h2>COMMAND SETTINGS</h2><span>Device-first / offline</span></div><div class="card">
+<div id="settings" class="view"><div class="card wide"><div class="label">Your ticker lines</div><textarea id="myLines" class="field" rows="4" aria-label="Your ticker lines" placeholder="One line per quote"></textarea><button class="btn" style="margin-top:10px" id="saveLines">SAVE LINES</button></div><div class="card wide"><div class="label">Sound</div><button class="btn secondary" id="sfxBtn">SOUND EFFECTS</button><label class="fieldlabel" for="sfxPack">Sound pack</label><select class="field" id="sfxPack"><option value="stealth">Stealth: soft clicks, low pulses</option><option value="terminal">Terminal: dry data ticks</option><option value="synth">Synthwave: warm, deep notes</option></select></div><div class="sectionhead"><h2>COMMAND SETTINGS</h2><span>Device-first / offline</span></div><div class="card">
  <div class="label">Reminder schedule</div><label class="fieldlabel">Morning briefing</label><input id="morningTime" type="time" class="field" value="07:00">
  <label class="fieldlabel">Evening review</label><input id="eveningTime" type="time" class="field" value="21:00">
  <div class="row" style="margin-top:10px"><button class="btn" onclick="saveSettings()">SAVE SCHEDULE</button><button class="btn secondary" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button></div>
@@ -463,5 +479,15 @@ new MutationObserver(draw).observe(list,{childList:true});draw()})();
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{if(calm)return;play("sweep");glitch();const t=$("pageTitle"),text=t.textContent,set="#%&/<>01";let n=0;clearInterval(iv);
 iv=setInterval(()=>{n+=2;t.textContent=n>=text.length?text:[...text].map((c,i)=>i<n||c===" "?c:set[Math.random()*set.length|0]).join("");if(n>=text.length)clearInterval(iv)},30)}));
 })();
+</script>
+<script>
+(()=>{const Q=["Well begun is half done. — Aristotle, quoting a proverb","You see, but you do not observe. — Sherlock Holmes, A Scandal in Bohemia","It takes all the running you can do, to keep in the same place. — Through the Looking-Glass","Beware; for I am fearless, and therefore powerful. — Frankenstein","Simplify, simplify. — Thoreau, Walden",
+"TECH // In 1947 engineers taped a real moth, found in a computer, into their logbook","TECH // One of the first webcams watched a coffee pot at Cambridge","TECH // The first message sent over ARPANET was “LO”; the system crashed before “LOGIN” finished","TECH // Python is named after Monty Python, not the snake","TECH // Ada Lovelace published a computer program in 1843, before the computer existed",
+"SYS // Small upgrades compile into a new version of you","SYS // Motivation not found. Running on habit","SYS // One mission at a time, runner","SYS // Rest is maintenance, not failure"];
+const el=$("tick");let last="";
+function next(){const mine=(state.ticker||"").split("\n").map(x=>x.trim()).filter(Boolean),all=[...mine,...Q];let t;do t=all[Math.random()*all.length|0];while(t===last&&all.length>1);last=t;el.textContent=t;
+el.style.animation="none";void el.offsetWidth;el.style.animation="";el.style.animationDuration=Math.max(10,(el.offsetWidth+innerWidth)/60)+"s"}
+el.addEventListener("animationiteration",next);if(matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(next,15000);
+$("myLines").value=state.ticker||"";$("saveLines").addEventListener("click",()=>{state.ticker=$("myLines").value;save();toast("Lines saved");next()});next()})();
 </script>
 </body></html>
