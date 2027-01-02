@@ -76,6 +76,9 @@ body::after{content:"";position:fixed;right:0;top:170px;height:42%;width:7px;bac
 .steps{margin:6px 0 4px;padding-left:16px;font-size:12px;line-height:1.6;color:#ffd9d5}.task .field{margin-top:6px}
 #remote a{color:#ffd9d5}#remote .task{text-decoration:none}.nav button{min-width:0;font-size:10px;padding-left:2px;padding-right:2px}
 .hud{margin-left:auto}
+#pageTitle{font-size:18px;letter-spacing:2px}
+#focus{position:fixed;inset:0;z-index:22;display:none;flex-direction:column;align-items:center;gap:14px;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));background:linear-gradient(#3a181c,#0c161d);text-align:center}#focus.open{display:flex}
+#focus h2{margin:0;color:#ff6159}#focus ul{text-align:left}#fTime{font:700 64px ui-monospace,monospace;color:#ff6159}#focus .bar{width:240px;flex:none}#focus select{max-width:260px}#dailyTasks .task{cursor:pointer}
 </style></head>
 <body><div id="scan"><div id="boot"><div class="core"><div class="ring"></div><div class="ring"></div><div id="pct">0%</div></div><div class="bar"><i id="bootBar"></i></div><div id="bootLog"></div></div><div class="eyebrow">IDENTITY CHECK</div><button id="scanPad" aria-label="Hold to scan"><svg viewBox="0 0 180 220"><g class="dim"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g><g class="lit"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g></svg><i></i></button><div class="label" id="scanText" aria-live="polite">HOLD TO SCAN</div></div>
 <script>
@@ -99,6 +102,7 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
 <header class="top"><div class="brand">PROJECT <b>REBUILD</b> <span style="color:#a4514d">// 2027</span></div><div class="hud"><b id="hudDay"></b><span id="hudDate"></span><i><u id="hudBar"></u></i><small id="hudNum"></small></div><div id="today" hidden></div></header>
 <div class="hero"><h1 id="pageTitle">Today’s mission</h1></div>
 <div id="dashboard" class="view active">
+<div class="card wide" id="backupNag" style="display:none"><div class="label">Backup due</div><p class="small">No backup export in the last 7 days.</p><button class="btn" onclick="exportData()">EXPORT NOW</button></div>
 <div class="grid">
  <div class="card"><div class="label">☑ TODAY</div><div class="stat" id="todayCount">0/0</div><div class="bar"><i id="todayBar"></i></div></div>
  <div class="card"><div class="label">⚡ STREAK</div><div class="stat pink" id="streak">0</div><div class="small">days showing up</div></div>
@@ -118,7 +122,7 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
  <div class="card wide2"><div class="label">Monthly reflection</div><textarea id="journal" class="field" rows="5" placeholder="What did I do this month that I'm proud of? What needs to change?"></textarea><button class="btn" style="margin-top:10px" onclick="saveJournal()">SAVE REFLECTION</button></div>
  <div class="card wide"><div class="label">Achievement log</div><div class="row" style="margin-top:9px"><input class="field" id="achievement" placeholder="Record a win, however small"><button class="btn" onclick="addAchievement()">LOG</button></div><div id="achievements"></div></div>
  </div></div>
-<div id="settings" class="view"><div class="sectionhead"><h2>COMMAND SETTINGS</h2><span>Device-first / offline</span></div><div class="card">
+<div id="settings" class="view"><div class="card wide"><div class="label">Sound</div><button class="btn secondary" id="sfxBtn">SOUND EFFECTS</button><label class="fieldlabel" for="sfxPack">Sound pack</label><select class="field" id="sfxPack"><option value="stealth">Stealth: soft clicks, low pulses</option><option value="terminal">Terminal: dry data ticks</option><option value="synth">Synthwave: warm, deep notes</option></select></div><div class="sectionhead"><h2>COMMAND SETTINGS</h2><span>Device-first / offline</span></div><div class="card">
  <div class="label">Reminder schedule</div><label class="fieldlabel">Morning briefing</label><input id="morningTime" type="time" class="field" value="07:00">
  <label class="fieldlabel">Evening review</label><input id="eveningTime" type="time" class="field" value="21:00">
  <div class="row" style="margin-top:10px"><button class="btn" onclick="saveSettings()">SAVE SCHEDULE</button><button class="btn secondary" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button></div>
@@ -132,6 +136,9 @@ const f=document.getElementById("fx");f.textContent=all?"ALL MISSIONS CLEAR":"+1
  <p class="small">Your entries are stored locally in this browser on this phone. Export a backup regularly; clearing browser data may erase your records.</p>
  </div></div>
 <div id="remote" class="view">
+<div class="card wide" id="jobForm"><div class="label">Application tracker</div>
+<input id="aCo" class="field" placeholder="Company" aria-label="Company"><input id="aRole" class="field" placeholder="Role" aria-label="Role"><input id="aLink" class="field" type="url" placeholder="Link (optional)" aria-label="Link"><input id="aDate" class="field" type="date" aria-label="Date applied">
+<button class="btn" style="margin-top:10px" onclick="addApp()">ADD APPLICATION</button><p class="small" id="appSum"></p><div id="appList"></div></div>
 <div class="card wide"><div class="label">Trend briefing · checked 2 Jan 2027</div><ul class="steps">
 <li>“Remote” often isn’t open everywhere: many ads are locked to a location. Check this first.</li>
 <li>In one late-2026 study, 11.8% of remote ads open to Indonesians mentioned generative AI, against 0.2% of local ads.</li>
@@ -204,7 +211,13 @@ const list=(k,fmt,empty)=>state.fitness[k].map((r,i)=>[r,i]).sort((a,b)=>b[0].da
 $("puList").innerHTML=list("pushups",r=>r.n+" push-ups","No test recorded yet.");
 $("runList").innerHTML=list("runs",r=>r.km+" km · "+clock(r.sec)+" · "+clock(Math.round(r.sec/r.km))+"/km","No run recorded yet.");
 for(const id of ["puDate","runDate"])if(!$(id).value)$(id).value=key()}
-function render(){renderFitness();renderScore();
+function addApp(){const co=$("aCo").value.trim(),role=$("aRole").value.trim(),link=$("aLink").value.trim();if(!co||!role)return toast("Add company and role");state.jobs.push({co,role,link,date:$("aDate").value||key(),status:"Applied"});$("aCo").value=$("aRole").value=$("aLink").value="";save();toast("Application saved")}
+function setStatus(i,v){state.jobs[i].status=v;save()}
+function removeApp(i){if(confirm("Delete this application?")){state.jobs.splice(i,1);save()}}
+function renderApps(){const S=["Applied","Interview","Offer","Rejected"];$("appSum").textContent=S.map(x=>x+" "+state.jobs.filter(j=>j.status===x).length).join(" · ");
+$("appList").innerHTML=state.jobs.map((j,i)=>[j,i]).reverse().map(([j,i])=>{const due=j.status==="Applied"&&(new Date(key())-new Date(j.date))/864e5>=7;return `<div class="task"><div style="flex:1;min-width:0"><b>${esc(j.role)}</b><div class="meta">${esc(j.co)} · ${esc(j.date)}${due?" · FOLLOW UP":""}</div>${/^https?:\/\//i.test(j.link)?`<a class="meta" href="${esc(j.link)}" target="_blank" rel="noopener">Open ad</a>`:""}<select class="field" aria-label="Status" onchange="setStatus(${i},this.value)">${S.map(x=>`<option${x===j.status?" selected":""}>${x}</option>`).join("")}</select></div><button class="btn secondary" aria-label="Delete application" onclick="removeApp(${i})">✕</button></div>`}).join("")||'<div class="empty">No applications saved yet.</div>';
+if(!$("aDate").value)$("aDate").value=key()}
+function render(){state.jobs||=[];state.fitness||={pushups:[],runs:[],reps:{}};renderApps();if(typeof renderTrack==="function")renderTrack();renderFitness();renderScore();
  const d=new Date();$("today").textContent=d.toLocaleDateString("en-ID",{weekday:"long",day:"numeric",month:"short",year:"numeric"});$("dayLabel").textContent=d.toLocaleDateString("en-US",{weekday:"long"});
  const ts=tasksToday(),checks=state.checks[key()]||{};const must=ts.filter(t=>!t.optional);let done=must.filter(t=>checks[t.name]).length,pct=must.length?Math.round(done/must.length*100):0;
  $("todayCount").textContent=done+"/"+must.length;$("todayBar").style.width=pct+"%";$("streak").textContent=calcStreak();
@@ -256,7 +269,8 @@ let timers=[];function scheduleNext(){timers.forEach(clearTimeout);timers=[];if(
  let pt=calculatePrayerTimes(new Date(),state.coords.lat,state.coords.lon);let names=["Fajr","Dhuhr","Asr","Maghrib","Isha"];names.forEach(n=>{let tm=pt[n];let [h,m]=tm.split(":").map(Number),when=new Date();when.setHours(h,m,0,0);when.setMinutes(when.getMinutes()-Number(state.settings.lead));let ms=when-now;if(ms>0)timers.push(setTimeout(()=>notify("Prayer reminder",n+" is approaching."),ms))});
 }
 function refreshLocation(){if(!navigator.geolocation){toast("Location unavailable; using Jakarta");return}navigator.geolocation.getCurrentPosition(p=>{state.coords={lat:p.coords.latitude,lon:p.coords.longitude,name:"Device location"};save();scheduleNext();toast("Location updated")},()=>toast("Location permission denied; using Jakarta"),{enableHighAccuracy:false,timeout:10000})}
-function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="project-rebuild-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="project-rebuild-backup.json";a.click();URL.revokeObjectURL(a.href);try{localStorage.setItem("rebuild27backup",Date.now())}catch(e){}backupCheck()}
+function backupCheck(){let t=0;try{t=Number(localStorage.getItem("rebuild27backup"));if(!t){t=Number(localStorage.getItem("rebuild27since"));if(!t){t=Date.now();localStorage.setItem("rebuild27since",t)}}}catch(e){return}$("backupNag").style.display=Date.now()-t>6048e5?"":"none"}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();toast("Backup imported")}catch{toast("Invalid backup file")}};r.readAsText(f)}
 function resetData(){if(confirm("Delete all Project Rebuild data on this phone? Export a backup first if needed.")){localStorage.removeItem("rebuild27");location.reload()}}
 /* Compact solar-position prayer-time approximation; Indonesia angles Fajr 20°, Isha 18°. */
@@ -279,7 +293,7 @@ $$("hudDay").textContent=d.toLocaleDateString("en-GB",{weekday:"long"}).toUpperC
 $$("hudBar").style.width=Math.max(2,n/len*100)+"%";$$("hudNum").textContent="DAY "+String(n).padStart(3,"0")+" / "+len}hud();setInterval(hud,30000);document.addEventListener("visibilitychange",hud)})();
 </script>
 <script>
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("pageTitle").textContent={dashboard:"Today’s mission",goals:"Goals",tasks:"Tasks",progress:"Progress",remote:"Remote work",settings:"Settings"}[b.dataset.view]}));
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("pageTitle").textContent={dashboard:greet(),goals:"Goals",tasks:"Tasks",progress:"Progress",remote:"Remote work",settings:"Settings"}[b.dataset.view]}));
 </script>
 <script>
 /* line icons */
@@ -300,5 +314,105 @@ const jobs=(await r.json()).jobs.filter(j=>/anywhere|worldwide|asia|apac|indones
 const n={at:Date.now(),jobs};try{localStorage.setItem(K,JSON.stringify(n))}catch(e){}show(n);if(!jobs.length)note.textContent="No matching roles right now."}
 catch(e){note.textContent=c?note.textContent+" · could not refresh":"Could not load jobs. Check your connection, or visit jobicy.com."}busy=false}
 document.querySelector('.nav button[data-view="remote"]').addEventListener("click",load)})();
+</script>
+<script>
+/* sound effects */
+(()=>{let ac,on=true;try{on=localStorage.getItem("rebuild27sfx")!=="off"}catch(e){}
+function tone(f,to,dur,type="square",delay=0,vol=.05){if(!on)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac||=new A();if(ac.state==="suspended")ac.resume();
+const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)}
+function click(freq,vol=.08,delay=0){if(!on||!ac&&!(window.AudioContext||window.webkitAudioContext))return;ac||=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+const len=Math.floor(ac.sampleRate*.035),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4);
+const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=buf;f.type="bandpass";f.frequency.value=freq;f.Q.value=3;g.gain.value=vol;n.connect(f).connect(g).connect(ac.destination);n.start(ac.currentTime+delay)}
+const stealth={tap:()=>click(2200),nav:()=>{click(1400);tone(180,120,.09,"sine",0,.05)},tick:()=>{click(3000);tone(220,165,.18,"sine",.01,.08)},untick:()=>tone(140,80,.16,"sine",0,.07),
+clear:()=>[110,164.8,220].forEach(f=>tone(f,f*1.005,.9,"sine",0,.05)),scan:()=>tone(60,180,1.5,"sine",0,.07),ok:()=>{click(2600);tone(196,196,.35,"sine",.02,.08);tone(294,294,.35,"sine",.02,.04)}};
+const terminal={tap:()=>click(4500,.12),nav:()=>{click(3500,.12);click(5000,.1,.05)},tick:()=>{[0,.04,.08].forEach(d=>click(5200,.12,d));tone(1200,1200,.05,"sine",.13,.04)},untick:()=>{click(900,.15);click(700,.12,.07)},
+clear:()=>{for(let i=0;i<10;i++)click(3000+i*300,.11,i*.045);tone(880,880,.35,"sine",.5,.05)},scan:()=>{for(let i=0;i<14;i++)click(1800+i*200,.07,i*.1)},ok:()=>{tone(1000,1000,.07,"sine",0,.06);tone(1000,1000,.07,"sine",.11,.06)}};
+const synth={tap:()=>tone(330,220,.12,"triangle",0,.07),nav:()=>tone(165,330,.18,"triangle",0,.07),tick:()=>{tone(220,220,.4,"triangle",0,.07);tone(330,330,.4,"triangle",.05,.05)},untick:()=>tone(220,110,.35,"triangle",0,.07),
+clear:()=>[146.8,220,293.7,370].forEach((f,i)=>tone(f,f,1.2,"triangle",i*.04,.05)),scan:()=>tone(55,440,1.5,"triangle",0,.08),ok:()=>{tone(147,147,.7,"triangle",0,.08);tone(440,440,.6,"triangle",.08,.04)}};
+const packs={stealth,terminal,synth};let pack="stealth";try{pack=localStorage.getItem("rebuild27pack")||pack}catch(e){}if(!packs[pack])pack="stealth";
+const sfx={};Object.keys(stealth).forEach(k=>sfx[k]=()=>packs[pack][k]());
+const pick=document.getElementById("sfxPack");pick.value=pack;pick.addEventListener("change",()=>{pack=pick.value;try{localStorage.setItem("rebuild27pack",pack)}catch(e){}sfx.tick()});
+document.addEventListener("pointerdown",e=>{if(e.target.closest("#scanPad"))sfx.scan();},true);
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b||b.id==="scanPad")return;b.closest(".nav")?sfx.nav():sfx.tap()},true);
+document.addEventListener("change",e=>{const b=e.target;if(b.type!=="checkbox")return;if(!b.checked)return sfx.untick();const l=b.closest(".task"),all=l&&[...l.parentElement.querySelectorAll(".task:not(.optional) input[type=checkbox]")].every(i=>i.checked);all?sfx.clear():sfx.tick()},true);
+const st=document.getElementById("scanText");if(st)new MutationObserver(()=>{if(st.textContent==="ACCESS GRANTED")sfx.ok()}).observe(st,{childList:true,subtree:true,characterData:true});
+const btn=document.getElementById("sfxBtn"),label=()=>btn.textContent="SOUND EFFECTS: "+(on?"ON":"OFF");label();
+btn.addEventListener("click",()=>{on=!on;try{localStorage.setItem("rebuild27sfx",on?"on":"off")}catch(e){}label();sfx.tap()})})();
+</script>
+<script>backupCheck();document.addEventListener("visibilitychange",backupCheck);</script>
+<script>
+function greet(){const h=new Date().getHours();return (h<5?"Late shift":h<12?"Good morning":h<18?"Good afternoon":"Good evening")+", runner"}
+function showGreeting(){if(document.getElementById("dashboard").classList.contains("active"))document.getElementById("pageTitle").textContent=greet()}
+showGreeting();setInterval(showGreeting,60000);document.addEventListener("visibilitychange",showGreeting);
+</script>
+<div id="focus" role="dialog" aria-label="Focus timer">
+<button class="btn secondary" id="fBack">← MISSIONS</button><h2 id="fName"></h2><div id="fSteps"></div>
+<div class="label" id="fPhase"></div><div id="fTime" role="timer"></div><div class="bar"><i id="fBar"></i></div>
+<select class="field" id="fLen" aria-label="Timer length"><option value="10,3">10 min focus · 3 min break</option><option value="15,5">15 min focus · 5 min break</option><option value="25,5" selected>25 min focus · 5 min break</option></select>
+<div class="row"><button class="btn" id="fGo">START</button><button class="btn secondary" id="fReset">RESET</button></div>
+<button class="btn secondary" id="fDone">MARK MISSION COMPLETE</button><p class="small">Keep this screen open so the end signal can sound.</p></div>
+<script>
+(()=>{const $$=i=>document.getElementById(i),K="rebuild27focus";let t={name:"",brk:false,left:1500,end:0,round:0,len:"25,5"},lock,ac;
+try{t=Object.assign(t,JSON.parse(localStorage.getItem(K)))}catch(e){}
+const full=()=>{const [f,b]=t.len.split(",").map(Number);return (t.brk?(t.round&&t.round%4===0?15:b):f)*60},keep=()=>{try{localStorage.setItem(K,JSON.stringify(t))}catch(e){}};
+async function awake(on){try{if(on)lock=await navigator.wakeLock.request("screen");else if(lock){await lock.release();lock=null}}catch(e){}}
+function beep(){let on=true;try{on=localStorage.getItem("rebuild27sfx")!=="off"}catch(e){}if(navigator.vibrate)navigator.vibrate([300,150,300]);if(!on||!ac)return;[0,.3,.6].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1000;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.15)})}
+function draw(){let left=t.end?Math.ceil((t.end-Date.now())/1000):t.left;
+if(left<=0){if(!t.brk)t.round++;t.brk=!t.brk;t.end=0;t.left=left=full();keep();awake(false);beep()}
+$$("fTime").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$$("fBar").style.width=(100-left/full()*100)+"%";
+$$("fPhase").textContent=(t.brk?"BREAK":"FOCUS")+" · "+t.round+" rounds done";$$("fGo").textContent=t.end?"PAUSE":t.brk?"START BREAK":"START"}
+function fresh(){t.end=0;t.brk=false;t.round=0;t.left=full();keep();awake(false);draw()}
+$$("dailyTasks").addEventListener("click",e=>{const row=e.target.closest(".task");if(!row||e.target.closest("input,select,button,a"))return;const name=row.querySelector(".mission-title").textContent;
+if(t.name!==name){t.name=name;fresh()}$$("fName").textContent=name;const steps=row.querySelector(".steps");$$("fSteps").replaceChildren(...(steps?[steps.cloneNode(true)]:[]));$$("fLen").value=t.len;$$("focus").classList.add("open");draw()});
+$$("fGo").onclick=()=>{const A=window.AudioContext||window.webkitAudioContext;if(A){ac||=new A();ac.resume()}if(t.end){t.left=Math.ceil((t.end-Date.now())/1000);t.end=0;awake(false)}else{t.end=Date.now()+t.left*1000;awake(true)}keep();draw()};
+$$("fReset").onclick=fresh;$$("fLen").onchange=()=>{t.len=$$("fLen").value;fresh()};
+$$("fBack").onclick=()=>$$("focus").classList.remove("open");
+$$("fDone").onclick=()=>{const row=[...document.querySelectorAll("#dailyTasks .task")].find(r=>r.querySelector(".mission-title").textContent===t.name),box=row&&row.querySelector("input.mission-check");$$("focus").classList.remove("open");fresh();if(box&&!box.checked)box.click()};
+setInterval(()=>{if(t.end)draw()},500);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&t.end){awake(true);draw()}})})();
+</script>
+<script>
+const FOODS={"Nasi putih, 1 cup":200,"Nasi goreng, 1 plate":600,"Mie instan, 1 pack":380,"Telur rebus, 1":75,"Telur goreng, 1":100,"Ayam goreng, 1 piece":250,"Tempe goreng, 1 slice":80,"Pisang, 1":100};
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID"),sum=a=>a.reduce((x,y)=>x+y.v,0);
+const rowOf=(k,i,t,m)=>`<div class="task"><div style="flex:1;min-width:0"><b>${esc(t)}</b><div class="meta">${esc(m)}</div></div><button class="btn secondary" aria-label="Delete entry" onclick="delEntry('${k}',${i})">✕</button></div>`;
+function delEntry(k,i){if(confirm("Delete this entry?")){state[k].splice(i,1);save()}}
+function addFood(){const n=$("fdName").value.trim(),v=Number($("fdCal").value||state.foodLib[n]||FOODS[n]),q=Number($("fdQty").value||1);if(!n||!(v>0)||!(q>0))return toast("Add food and calories");state.foodLib[n]=v;state.food.push({date:key(),n,q,v:Math.round(v*q)});$("fdName").value=$("fdCal").value=$("fdQty").value="";save()}
+function setTarget(){const a=+$("bAge").value,h=+$("bHt").value,w=+$("bWt").value,g=+$("bGoal").value;if(!(a&&h>100&&w>30))return toast("Fill in age, height and weight");
+if(a<18){state.calTarget=0;save();return toast("Under 18: please ask a doctor or dietitian instead")}
+const base=10*w+6.25*h-5*a+($("bSex").value==="m"?5:-161);let adj=g;if(g<0&&w/(h/100)**2<18.5){adj=0;toast("Weight is on the low side, so no deficit was applied")}
+state.calTarget=Math.round(Math.max(base*1.4+adj,base,1500)/50)*50;save()}
+function addSpend(){const v=Number($("spAmt").value);if(!(v>0))return toast("Enter an amount");state.spend.push({date:$("spDate").value||key(),v,c:$("spCat").value,n:$("spNote").value.trim()});$("spAmt").value=$("spNote").value="";save()}
+let period="week";
+function renderTrack(){state.food||=[];state.foodLib||={};state.spend||=[];if(!$("fdList"))return;
+$("fdOpts").innerHTML=Object.keys({...FOODS,...state.foodLib}).map(n=>`<option value="${esc(n)}">`).join("");
+const today=state.food.filter(f=>f.date===key()),tot=sum(today),T=state.calTarget;
+$("fdTotal").textContent=tot+" kcal today"+(T?" / about "+T:"");
+$("fdList").innerHTML=state.food.map((f,i)=>f.date===key()?rowOf("food",i,f.n,f.q+" × · "+f.v+" kcal"):"").join("")||'<div class="empty">Nothing logged today.</div>';
+const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);
+const from={week:mon.toLocaleDateString("en-CA"),month:key().slice(0,7)+"-01",year:key().slice(0,4)+"-01-01"}[period],list=state.spend.filter(x=>x.date>=from&&x.date<=key()),by={};list.forEach(x=>by[x.c]=(by[x.c]||0)+x.v);const all=sum(list);
+const inc=period==="week"?0:Object.entries(state.income||{}).filter(([m])=>m.startsWith(key().slice(0,period==="month"?7:4))).reduce((a,[,v])=>a+(Number(v)||0),0);
+$("spTotal").textContent="Spent "+rp(all)+(inc?" · income "+rp(inc):"");
+$("spBy").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>${esc(c)}</span><b>${rp(v)}</b></div><div class="bar"><i style="width:${v/all*100}%"></i></div></div>`).join("")||'<div class="empty">No spending in this period.</div>';
+$("spList").innerHTML=list.map(x=>[x,state.spend.indexOf(x)]).sort((a,b)=>b[0].date.localeCompare(a[0].date)).slice(0,10).map(([x,i])=>rowOf("spend",i,rp(x.v)+" · "+x.c,x.date+(x.n?" · "+x.n:""))).join("");
+if(!$("spDate").value)$("spDate").value=key();
+document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("secondary",b.dataset.p!==period))}
+(()=>{const v=$("progress"),over=document.createElement("div");over.id="pOver";over.append(...v.childNodes);
+const f=(id,ph,t="number",x="")=>`<input id="${id}" class="field" type="${t}" placeholder="${ph}" aria-label="${ph}" ${x}>`;
+v.innerHTML=`<div class="row" style="margin-bottom:12px"><button class="btn" data-s="pOver">OVERVIEW</button><button class="btn secondary" data-s="pFood">FOOD</button><button class="btn secondary" data-s="pMoney">MONEY</button></div>
+<div id="pFood" hidden><div class="card wide"><div class="label">Food log</div><p id="fdTotal"></p>${f("fdName","Food (pick or type)","text",'list="fdOpts"')}<datalist id="fdOpts"></datalist>${f("fdCal","kcal per serving (blank if saved)")}${f("fdQty","Servings (1)")}<button class="btn" style="margin-top:10px" onclick="addFood()">ADD FOOD</button> <button class="btn secondary" id="fdSearch">SEARCH ONLINE</button><p id="fdPreview"></p><div id="fdHits"></div><div id="fdList"></div><p class="small">Built-in values are rough estimates. Online results come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a>, a volunteer-edited database: check them against the label.</p></div>
+<div class="card wide"><div class="label">Daily estimate</div>${f("bAge","Age")}${f("bHt","Height (cm)")}${f("bWt","Weight (kg)")}<select id="bSex" class="field" aria-label="Sex"><option value="m">Male</option><option value="f">Female</option></select><select id="bGoal" class="field" aria-label="Goal"><option value="0">Fuel training (maintain)</option><option value="200">Build muscle slowly</option><option value="-300">Lose fat gently</option></select><button class="btn" style="margin-top:10px" onclick="setTarget()">ESTIMATE</button><p class="small">A starting estimate, not medical advice.</p></div></div>
+<div id="pMoney" hidden><div class="card wide"><div class="label">Add spending</div>${f("spAmt","Amount (Rp)")}<select id="spCat" class="field" aria-label="Category"><option>Food</option><option>Transport</option><option>Bills</option><option>Internet & phone</option><option>Health</option><option>Fun</option><option>Other</option></select>${f("spNote","Note (optional)","text")}${f("spDate","Date","date")}<button class="btn" style="margin-top:10px" onclick="addSpend()">SAVE SPENDING</button></div>
+<div class="card wide"><div class="label">Report</div><div class="row"><button class="btn" data-p="week">WEEK</button><button class="btn secondary" data-p="month">MONTH</button><button class="btn secondary" data-p="year">YEAR</button></div><p id="spTotal"></p><div id="spBy"></div><div id="spList"></div></div></div>`;
+v.append(over);v.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s){["pOver","pFood","pMoney"].forEach(i=>$(i).hidden=i!==b.dataset.s);v.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("secondary",x!==b))}if(b.dataset.p){period=b.dataset.p;renderTrack()}});renderTrack()})();
+</script>
+<script>
+(()=>{const name=$("fdName"),cal=$("fdCal"),qty=$("fdQty"),out=$("fdPreview"),hits=$("fdHits"),btn=$("fdSearch");
+function preview(){const n=name.value.trim(),v=Number(cal.value||state.foodLib[n]||FOODS[n]),q=Number(qty.value||1);out.textContent=v>0&&q>0?q+" × "+v+" = "+Math.round(v*q)+" kcal":""}
+[name,cal,qty].forEach(i=>i.addEventListener("input",preview));$("pFood").addEventListener("click",()=>setTimeout(preview));
+btn.addEventListener("click",async()=>{const q=name.value.trim();if(!q)return toast("Type a food first");btn.disabled=true;hits.textContent="Searching…";
+try{const r=await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=20&fields=product_name,brands,nutriments,serving_quantity&search_terms="+encodeURIComponent(q));if(!r.ok)throw 0;
+const list=(await r.json()).products.filter(p=>p.product_name&&p.nutriments&&p.nutriments["energy-kcal_100g"]>0).slice(0,5);hits.textContent=list.length?"":"No match. Enter the calories from the label.";
+list.forEach(p=>{const g=Number(p.serving_quantity)>0?Number(p.serving_quantity):100,kcal=Math.round(p.nutriments["energy-kcal_100g"]*g/100),label=p.product_name+(p.brands?" ("+String(p.brands).split(",")[0]+")":"")+", "+g+" g",b=document.createElement("button");b.className="btn secondary";b.style.cssText="display:block;width:100%;margin-top:6px;text-align:left";b.textContent=label+" · "+kcal+" kcal";
+b.onclick=()=>{name.value=label;cal.value=kcal;qty.value=1;hits.textContent="";preview()};hits.append(b)})}
+catch(e){hits.textContent="Could not search. Check your connection or try again in a minute."}btn.disabled=false})})();
 </script>
 </body></html>

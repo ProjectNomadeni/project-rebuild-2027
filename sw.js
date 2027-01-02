@@ -1,4 +1,4 @@
-const CACHE="rebuild27-v22";
+const CACHE="rebuild27-v29";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("rebuild27-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
