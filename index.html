@@ -115,6 +115,14 @@ body{font-size:16px}.meta,.small{font-size:12px}
 @keyframes sheen{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
 #ticker{border-color:#7ff6ff;background:repeating-linear-gradient(rgba(127,246,255,.09) 0 1px,transparent 1px 3px),rgba(255,97,89,.07);box-shadow:0 0 10px rgba(127,246,255,.3),inset 0 0 12px rgba(255,97,89,.3)}
 @media(prefers-reduced-motion:reduce){.brand,#pageTitle,#streak,#tick,.hud b,.card{animation:none!important}}
+/* one-row header */
+.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}.top #today{display:none}#ticker{grid-column:1/-1}
+.brand{font-size:clamp(12px,3.9vw,17px)!important;line-height:1.5;letter-spacing:1px!important;justify-self:start;text-align:left}.brand>span{display:block}
+.hud{justify-self:end;margin:0!important;gap:1px;padding-right:8px}.hud b{font-size:clamp(11px,3.3vw,14px)!important;letter-spacing:2px}.hud span{font-size:11px}.hud i{width:clamp(86px,26vw,110px)}.hud small{font-size:9px}
+/* ruler and stripes */
+body::before{animation:climb 2.4s linear infinite}@keyframes climb{to{background-position:0 -48px}}
+body::after{animation:flow 1.4s linear infinite;opacity:.4!important}@keyframes flow{to{background-position:0 -39.6px}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
 </head>
 <body><div id="scan"><div id="boot"><div class="core"><div class="ring"></div><div class="ring"></div><div id="pct">0%</div></div><div class="bar"><i id="bootBar"></i></div><div id="bootLog"></div></div><div class="eyebrow">IDENTITY CHECK</div><button id="scanPad" aria-label="Hold to scan"><svg viewBox="0 0 180 220"><g class="dim"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g><g class="lit"><path d="M90 112V132C90 148 96 162 106 172"/><path d="M75 108C75 88 105 88 105 108V130C106 142 112 152 122 158"/><path d="M60 154C62 140 60 124 60 108C60 68 120 68 120 108V128C121 136 127 141 135 142"/><path d="M46 132V108C46 50 134 50 134 108V122"/><path d="M32 120C30 100 32 84 40 70M52 54C80 26 138 34 148 90C150 100 149 108 149 114"/><path d="M75 130C76 150 72 164 64 178"/><path d="M90 150C90 164 86 178 78 190M147 160C130 162 115 156 110 144"/></g></svg><i></i></button><div class="label" id="scanText" aria-live="polite">HOLD TO SCAN</div></div>
